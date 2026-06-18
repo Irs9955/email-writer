@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: email-writer
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      # املأ هذه القيم السرية من لوحة تحكم Render (Environment)
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: LEMONSQUEEZY_CHECKOUT_URL
+        sync: false
+      # النموذج: غيّره إلى claude-sonnet-4-6 لتقليل التكلفة
+      - key: MODEL
+        value: claude-opus-4-8
+      - key: FREE_DAILY_LIMIT
+        value: "20"

@@ -1,0 +1,15 @@
+# أسرار — لا ترفعها أبداً إلى GitHub
+.env
+backend/.env
+
+# اعتماديات
+node_modules/
+backend/node_modules/
+
+# سجلات
+*.log
+npm-debug.log*
+
+# نظام التشغيل
+.DS_Store
+Thumbs.db
