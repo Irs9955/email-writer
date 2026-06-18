@@ -3,60 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>كاتب الرسائل الذكي</title>
+    <title>كاتب الرسائل الذكي | Smart Email Writer</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>✉️ كاتب الرسائل الذكي</h1>
-            <p>اكتب رسائل بريد احترافية في ثوانٍ بالذكاء الاصطناعي</p>
+            <button id="langToggle" class="lang-toggle">English</button>
+            <h1 data-i18n="title">✉️ كاتب الرسائل الذكي</h1>
+            <p data-i18n="subtitle">اكتب رسائل بريد احترافية في ثوانٍ بالذكاء الاصطناعي</p>
         </header>
 
         <main>
             <section class="input-section">
-                <h2>اكتب رسالتك</h2>
+                <h2 data-i18n="writeHeading">اكتب رسالتك</h2>
 
-                <label for="emailType">نوع الرسالة</label>
+                <label for="emailType" data-i18n="typeLabel">نوع الرسالة</label>
                 <select id="emailType" class="select-input">
-                    <option value="">-- اختر نوع الرسالة --</option>
-                    <option value="job_application">طلب وظيفة</option>
-                    <option value="follow_up">متابعة عميل</option>
-                    <option value="business_proposal">عرض عمل / شراكة</option>
-                    <option value="complaint">شكوى احترافية</option>
-                    <option value="thank_you">رسالة شكر</option>
-                    <option value="sales_pitch">عرض بيع</option>
-                    <option value="networking">تواصل احترافي</option>
-                    <option value="resignation">استقالة احترافية</option>
+                    <option value="" data-i18n="typePlaceholder">-- اختر نوع الرسالة --</option>
+                    <option value="job_application" data-i18n="type_job_application">طلب وظيفة</option>
+                    <option value="follow_up" data-i18n="type_follow_up">متابعة عميل</option>
+                    <option value="business_proposal" data-i18n="type_business_proposal">عرض عمل / شراكة</option>
+                    <option value="complaint" data-i18n="type_complaint">شكوى احترافية</option>
+                    <option value="thank_you" data-i18n="type_thank_you">رسالة شكر</option>
+                    <option value="sales_pitch" data-i18n="type_sales_pitch">عرض بيع</option>
+                    <option value="networking" data-i18n="type_networking">تواصل احترافي</option>
+                    <option value="resignation" data-i18n="type_resignation">استقالة احترافية</option>
                 </select>
 
-                <label for="userInput">التفاصيل</label>
+                <label for="userInput" data-i18n="detailsLabel">التفاصيل</label>
                 <textarea
                     id="userInput"
                     class="textarea-input"
-                    placeholder="مثال: أريد رسالة طلب وظيفة لشركة 'جوجل' لوظيفة 'مهندس برمجيات'، خبرتي 3 سنوات في تطوير الويب..."
                     rows="4"
+                    data-i18n-ph="detailsPlaceholder"
+                    placeholder="مثال: أريد رسالة طلب وظيفة لشركة 'جوجل' لوظيفة 'مهندس برمجيات'، خبرتي 3 سنوات في تطوير الويب..."
                 ></textarea>
 
-                <label for="style">النبرة</label>
+                <label for="style" data-i18n="toneLabel">النبرة</label>
                 <select id="style" class="select-input">
-                    <option value="professional">احترافية</option>
-                    <option value="formal">رسمية جداً</option>
-                    <option value="friendly">ودية احترافية</option>
+                    <option value="professional" data-i18n="tone_professional">احترافية</option>
+                    <option value="formal" data-i18n="tone_formal">رسمية جداً</option>
+                    <option value="friendly" data-i18n="tone_friendly">ودية احترافية</option>
                 </select>
 
                 <button id="generateBtn" class="btn-primary">
-                    <span>📝 إنشاء الرسالة</span>
+                    <span data-i18n="generateBtn">📝 إنشاء الرسالة</span>
                 </button>
                 <p id="remaining" class="remaining"></p>
 
                 <div class="license-box">
-                    <span id="planStatus" class="plan-status">الخطة: مجانية</span>
+                    <span id="planStatus" class="plan-status" data-i18n="planFree">الخطة: مجانية</span>
                     <details>
-                        <summary>لديك مفتاح ترخيص Pro؟ فعّله هنا</summary>
+                        <summary data-i18n="licenseSummary">لديك مفتاح ترخيص Pro؟ فعّله هنا</summary>
                         <div class="license-row">
-                            <input id="licenseInput" type="text" class="select-input" placeholder="أدخل مفتاح الترخيص">
-                            <button id="activateBtn" class="btn-secondary">تفعيل</button>
+                            <input id="licenseInput" type="text" class="select-input" data-i18n-ph="licensePlaceholder" placeholder="أدخل مفتاح الترخيص">
+                            <button id="activateBtn" class="btn-secondary" data-i18n="activateBtn">تفعيل</button>
                         </div>
                         <p id="licenseMsg" class="remaining"></p>
                     </details>
@@ -64,48 +66,48 @@
             </section>
 
             <section class="output-section" id="outputSection" style="display: none;">
-                <h2>النسخ المقترحة</h2>
+                <h2 data-i18n="outputHeading">النسخ المقترحة</h2>
                 <div id="versions" class="versions-container"></div>
             </section>
 
             <section class="pricing-section">
-                <h2>الخطط</h2>
+                <h2 data-i18n="plansHeading">الخطط</h2>
                 <div class="pricing-cards">
                     <div class="pricing-card">
-                        <h3>مجاني</h3>
+                        <h3 data-i18n="planFreeName">مجاني</h3>
                         <p class="price">$0</p>
                         <ul>
-                            <li>عدد محدود يومياً</li>
-                            <li>3 نسخ لكل رسالة</li>
+                            <li data-i18n="planFreeF1">عدد محدود يومياً</li>
+                            <li data-i18n="planFreeF2">3 نسخ لكل رسالة</li>
                         </ul>
-                        <button class="btn-secondary" disabled>أنت الآن</button>
+                        <button class="btn-secondary" disabled data-i18n="planFreeBtn">أنت الآن</button>
                     </div>
                     <div class="pricing-card featured">
                         <h3>Pro</h3>
-                        <p class="price">$7<span>/شهر</span></p>
+                        <p class="price">$7<span data-i18n="perMonth">/شهر</span></p>
                         <ul>
-                            <li>رسائل غير محدودة</li>
-                            <li>حفظ القوالب</li>
-                            <li>نصائح التحسين</li>
+                            <li data-i18n="planProF1">رسائل غير محدودة</li>
+                            <li data-i18n="planProF2">حفظ القوالب</li>
+                            <li data-i18n="planProF3">نصائح التحسين</li>
                         </ul>
-                        <button id="upgradeBtn" class="btn-primary">ترقية الآن</button>
+                        <button id="upgradeBtn" class="btn-primary" data-i18n="upgradeBtn">ترقية الآن</button>
                     </div>
                     <div class="pricing-card">
                         <h3>Premium</h3>
-                        <p class="price">$19<span>/شهر</span></p>
+                        <p class="price">$19<span data-i18n="perMonth">/شهر</span></p>
                         <ul>
-                            <li>كل مميزات Pro</li>
-                            <li>توقيت مثالي للإرسال</li>
-                            <li>دعم أولوية</li>
+                            <li data-i18n="planPremF1">كل مميزات Pro</li>
+                            <li data-i18n="planPremF2">توقيت مثالي للإرسال</li>
+                            <li data-i18n="planPremF3">دعم أولوية</li>
                         </ul>
-                        <button class="btn-secondary" disabled>قريباً</button>
+                        <button class="btn-secondary" disabled data-i18n="soonBtn">قريباً</button>
                     </div>
                 </div>
             </section>
         </main>
 
         <footer>
-            <p>بُني بالذكاء الاصطناعي ❤️</p>
+            <p data-i18n="footer">بُني بالذكاء الاصطناعي ❤️</p>
         </footer>
     </div>
 

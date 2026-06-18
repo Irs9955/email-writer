@@ -72,20 +72,20 @@ async function validateLicense(key) {
 
 // ---- أنواع الرسائل وتوجيهاتها ----
 const EMAIL_TYPES = {
-  job_application: "رسالة طلب وظيفة احترافية وجذابة تبرز مؤهلات المرسل",
-  follow_up: "رسالة متابعة مهذبة مع عميل أو جهة دون أن تبدو ملحّة",
-  business_proposal: "عرض عمل/شراكة واضح يبرز القيمة المقدمة",
-  complaint: "شكوى احترافية حازمة ومهذبة تطلب حلاً واضحاً",
-  thank_you: "رسالة شكر صادقة ومحترفة",
-  sales_pitch: "عرض بيع مقنع يركز على فائدة العميل",
-  networking: "رسالة تواصل احترافي لبناء علاقة مهنية",
-  resignation: "رسالة استقالة احترافية تحافظ على العلاقة الطيبة",
+  job_application: { ar: "رسالة طلب وظيفة احترافية وجذابة تبرز مؤهلات المرسل", en: "a professional, compelling job application email that highlights the sender's qualifications" },
+  follow_up: { ar: "رسالة متابعة مهذبة مع عميل أو جهة دون أن تبدو ملحّة", en: "a polite follow-up email to a client without sounding pushy" },
+  business_proposal: { ar: "عرض عمل/شراكة واضح يبرز القيمة المقدمة", en: "a clear business/partnership proposal email that highlights the value offered" },
+  complaint: { ar: "شكوى احترافية حازمة ومهذبة تطلب حلاً واضحاً", en: "a firm yet polite professional complaint email requesting a clear resolution" },
+  thank_you: { ar: "رسالة شكر صادقة ومحترفة", en: "a sincere, professional thank-you email" },
+  sales_pitch: { ar: "عرض بيع مقنع يركز على فائدة العميل", en: "a persuasive sales pitch email focused on the customer's benefit" },
+  networking: { ar: "رسالة تواصل احترافي لبناء علاقة مهنية", en: "a professional networking email to build a business relationship" },
+  resignation: { ar: "رسالة استقالة احترافية تحافظ على العلاقة الطيبة", en: "a professional resignation email that preserves a good relationship" },
 };
 
 const STYLES = {
-  formal: "رسمية جداً",
-  professional: "احترافية",
-  friendly: "ودية احترافية",
+  formal: { ar: "رسمية جداً", en: "very formal" },
+  professional: { ar: "احترافية", en: "professional" },
+  friendly: { ar: "ودية احترافية", en: "friendly professional" },
 };
 
 // مخطط المخرجات — يضمن أن يعيد النموذج JSON صالحاً دائماً
@@ -112,6 +112,7 @@ const OUTPUT_SCHEMA = {
 app.post("/api/generate-email", async (req, res) => {
   try {
     const { type, userInput, style, licenseKey } = req.body || {};
+    const lang = req.body?.lang === "en" ? "en" : "ar";
     const ip = req.headers["x-forwarded-for"]?.split(",")[0]?.trim() || req.socket.remoteAddress || "unknown";
 
     // مشتركو Pro (مفتاح ترخيص صالح) بلا حدود؛ غيرهم يخضع للحد اليومي
@@ -127,16 +128,30 @@ app.post("/api/generate-email", async (req, res) => {
       }
       remaining = limit.remaining;
     }
-    const typeDesc = EMAIL_TYPES[type];
-    if (!typeDesc) {
-      return res.status(400).json({ success: false, error: "نوع رسالة غير صحيح" });
+    const typeEntry = EMAIL_TYPES[type];
+    if (!typeEntry) {
+      return res.status(400).json({ success: false, error: lang === "en" ? "Invalid email type" : "نوع رسالة غير صحيح" });
     }
     if (!userInput || typeof userInput !== "string" || userInput.trim().length < 3) {
-      return res.status(400).json({ success: false, error: "يرجى كتابة تفاصيل الرسالة" });
+      return res.status(400).json({ success: false, error: lang === "en" ? "Please enter the email details" : "يرجى كتابة تفاصيل الرسالة" });
     }
-    const styleDesc = STYLES[style] || STYLES.professional;
+    const typeDesc = typeEntry[lang];
+    const styleDesc = (STYLES[style] || STYLES.professional)[lang];
 
-    const prompt = `أنت خبير في كتابة رسائل البريد الإلكتروني باللغة العربية.
+    const prompt =
+      lang === "en"
+        ? `You are an expert email writer. Write 3 different versions of ${typeDesc}.
+Tone: ${styleDesc}.
+
+User details:
+"""${userInput.trim()}"""
+
+Instructions:
+- Each version should take a slightly different angle (e.g. direct, warm, concise).
+- Write ready-to-send emails (a subject line + body).
+- Give each version a short title describing its style in the "title" field.
+- Write everything in English. Do not add any explanation outside the emails.`
+        : `أنت خبير في كتابة رسائل البريد الإلكتروني باللغة العربية.
 اكتب 3 نسخ مختلفة من ${typeDesc}.
 نبرة الرسالة: ${styleDesc}.
 
